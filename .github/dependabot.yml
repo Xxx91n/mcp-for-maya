@@ -13,32 +13,12 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
-  # Why `uv` and not `pip` (the `pip` entry was a pre-uv.lock leftover, added
-  # 2026-09-19 before uv.lock existed on 2026-09-27): the committed uv.lock is
-  # the install source (D-112), and Dependabot's `pip` ecosystem never rewrites
-  # uv.lock — so each `pip` bump left pyproject.toml ahead of the lock and
-  # needed a manual `uv lock`. Dependabot's native `uv` ecosystem (GA
-  # 2025-03-13) runs `uv lock`, updating pyproject.toml and uv.lock together in
-  # one PR. `increase-if-necessary` keeps the repo's pin intent: `>=` ranges
-  # move only when a bump would fall outside them; exact `==` pins still get
-  # bumped. The weekly drift canary (ci.yml) remains the earliest new-major
-  # detector.
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
     versioning-strategy: increase-if-necessary
-    # D-089 -> D-099/D-100/D-105: fastmcp semver-major stays frozen.
-    # The 4.x migration LANDED in T-26e (pin now >=4.0.0,<5.0.0 —
-    # R1-R3 test/API renames applied; the spike's "red" was corrected
-    # to decorator-returns-fn + fastmcp.tools.tool removal +
-    # ToolAnnotations snake_case kwargs, not a camelCase bridge
-    # failure). The major-version freeze stays: upstream's releases
-    # policy allows breaking changes on MINOR bumps, so every major
-    # still needs a migration PR — semver-major ignore remains the
-    # correct guard, and the weekly drift canary (ci.yml) is the
-    # earliest detector for any new-major resolution break.
     ignore:
       - dependency-name: "fastmcp"
         update-types: ["version-update:semver-major"]

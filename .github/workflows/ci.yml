@@ -36,12 +36,6 @@ jobs:
         with:
           python-version: "3.x"
       - name: lockfile freshness (pyproject <-> uv.lock)
-        # D-112: uv.lock is the install source, but `uv sync --frozen` (used by
-        # the mypy and test jobs) installs the lock as-is and SKIPS the
-        # freshness check, so a pyproject.toml edit that forgot `uv lock` would
-        # pass CI silently. This gate fails when pyproject.toml and uv.lock
-        # disagree; it complements the `uv` Dependabot ecosystem that keeps the
-        # two in one PR.
         run: uv lock --check
       - name: ruff check (JSON report)
         run: uvx ruff@0.17.1 check . --output-format=json --exit-zero > ruff-report.json
