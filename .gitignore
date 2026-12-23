@@ -24,3 +24,6 @@ htmlcov/
 ruff-report.json
 mypy-report.txt
 /r_audit*.json
+
+# graphify knowledge graph output
+graphify-out/
